@@ -1,21 +1,17 @@
 $("#button-blue").on("click", function() {
-    
-    var txt_nome = $("#name").val();
-    var txt_email = $("#email").val();
-    var txt_comentario = $("#comment").val();
-
     $.ajax({
-        url: "",
-        
+        // 👇 aca no hay que hardcodear, 
+        // sino usar una herramienta para extraer la variable de entorno URL_API que se define en el deployment del frontend
+        url: "http://api-service",  // EN REALIDAD, usar la URL_API inyectada por env
         type: "post",
-        data: {nome: txt_nome, comentario: txt_comentario, email: txt_email},
-        beforeSend: function() {
-        
-            console.log("Tentando enviar os dados....");
-
+        data: {
+            nombre: $("#nombre").val(),
+            apellido: $("#apellido").val(),
+            fecha_nacimiento: $("#fecha_nacimiento").val(),
+            telefono: $("#telefono").val(),
+            email: $("#email").val()
         }
     }).done(function(e) {
-        alert("Dados Salvos");
-    })
-
+        alert("Paciente cadastrado!");
+    });
 });

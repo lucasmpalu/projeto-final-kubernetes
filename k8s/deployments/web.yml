@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+        - name: frontend
+          image: lucasmpalu/front:1.0   
+          ports:
+            - containerPort: 80           
+          env:                            # Variables para usar en el codigo del frontend
+            - name: API_URL
+              value: http://api-service  # 👨‍💻 HTTP:// + EL NOMBRE DEL SERVICE DE LA API 👨‍💻

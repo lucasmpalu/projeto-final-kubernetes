@@ -12,26 +12,25 @@
 <body>
     <div id="form-main">
         <div id="form-div">
-          <form class="form" form id="contact" method="post">
-            
-            <p class="name">
-              <input name="name" type="text" class="validate[required,custom[onlyLetter],length[0,100]] feedback-input" placeholder="Nome" id="name" />
-            </p>
-            
-            <p class="email">
-              <input name="email" type="text" class="validate[required,custom[email]] feedback-input" id="email" placeholder="Email" />
-            </p>
-            
-            <p class="text">
-              <textarea name="text" class="validate[required,length[6,300]] feedback-input" id="comment" placeholder="Comentário"></textarea>
-            </p>
-            
-            
-            <div class="submit">
-              <button type="button" value="SEND" id="button-blue">Enviar</button>
-              <div class="ease"></div>
-            </div>
+          <form id="contact" method="post">
+              <p class="name">
+                <input name="nombre" type="text" id="nombre" placeholder="Nome" />
+              </p>
+              <p class="name">
+                <input name="apellido" type="text" id="apellido" placeholder="Sobrenome" />
+              </p>
+              <p class="name">
+                <input name="fecha_nacimiento" type="date" id="fecha_nacimiento" placeholder="Data de nascimento" />
+              </p>
+              <p class="name">
+                <input name="telefono" type="text" id="telefono" placeholder="Telefone" />
+              </p>
+              <p class="email">
+                <input name="email" type="text" id="email" placeholder="Email" />
+              </p>
+              <button type="button" id="button-blue">Enviar</button>
           </form>
+
         </div>
         
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>

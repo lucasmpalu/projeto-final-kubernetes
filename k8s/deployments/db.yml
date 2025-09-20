@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mysql
+spec:
+  serviceName: mysql-service        # Matcheo con el Service del DB
+  replicas: 1                       
+  selector:
+    matchLabels:
+      app: mysql                    # Match con las labels en el YAML del Service
+  template:
+    metadata:
+      labels:
+        app: mysql                  # Match con cada Pod (cada Pod tendrá este label)
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:8.0
+          ports:
+            - containerPort: 3306
+          envFrom:
+            - secretRef:                # A diferencia de un .env, acá se referencia el Secret y hereda todas las variables
+                name: mysql-secret      # metadata.name del Secret
+          volumeMounts:
+            - name: mysql-data 
+              mountPath: /var/lib/mysql   # Siempre se necesita un volumen dentro del contenedor de la DB
+                                          # Cada EBS se monta en esta ruta del contenedor cuando se crea el Pod
+
+            - name: initdb                # Tiene que coincidir con el volumes.name
+              mountPath: /docker-entrypoint-initdb.d   # Aquí se monta sql.sql
+              
+          volumes:
+            - name: initdb          # Tiene que coincidir con el volumeMounts.name
+              configMap:
+                name: mysql-initdb   # El ConfigMap que creamos desde sql.sql
+
+  volumeClaimTemplates:             # Cada Pod tendrá su propio PVC - y su propio EBS -, con esto AWS lo crea automáticamente sin hacer un PV.yml
+    - metadata:
+        name: mysql-data            # Tiene que coincidir con el volumeMounts.name
+      spec:
+        accessModes: [ "ReadWriteOnce" ]
+        resources:
+          requests:                   # Tamaño del EBS
+            storage: 5Gi
+        storageClassName: gp2         # En EKS clásico (EBS). Cambiá si usás otra

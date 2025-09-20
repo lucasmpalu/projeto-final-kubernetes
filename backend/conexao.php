@@ -1,10 +1,13 @@
 <?php
-$servername = "";
-$username = "root";
-$password = "Senha123";
-$database = "meubanco";
 
-// Criar conexão
+// Aquí hardcodeamos los datos de conexión a la DB
+// En un entorno productivo, usar variables de entorno extraídas de un archivo .env o similar donde estan las herramientas de extracción
+$servername = "mysql-service"; // nombre del servicio del DB en Kubernetes
+$username = "admin";
+$password = "adminpass";
+$database = "hospital";
+
+// Creando conexión
 
 
 $link = new mysqli($servername, $username, $password, $database);
